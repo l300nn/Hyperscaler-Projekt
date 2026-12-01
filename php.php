@@ -1,7 +1,18 @@
 <?php
-function ladeKosten(): array {
+function ladeZeilen(string $name): array
+{
+    $pfad = __DIR__ . "/txt/" . $name;
+    if (!file_exists($pfad)) {
+        return [];
+    }
+    $zeilen = file($pfad, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    return array_map(fn($z) => explode("|", $z), $zeilen);
+}
+
+function ladeKosten(): array
+{
     $kosten = [];
-    foreach (ladeZeilen("txt/Kosten.txt") as $teile) {
+    foreach (ladeZeilen("Kosten.txt") as $teile) {
         $kosten[(int) $teile[0]] = [
             "menge1" => (int) $teile[1],
             "menge2" => (int) $teile[2],
@@ -13,24 +24,25 @@ function ladeKosten(): array {
     return $kosten;
 }
 
-function ladeServer(): array {
-    $Server = [];
-    foreach (ladeZeilen("txt/Server.txt") as $teile) {
-        $Server[(int) $teile[0]] = [
-            "CPU"  => $teile[1],
-            "RAM"   => $teile[2],
+function ladeServer(): array
+{
+    $server = [];
+    foreach (ladeZeilen("Server.txt") as $teile) {
+        $server[(int) $teile[0]] = [
+            "CPU" => $teile[1],
+            "RAM" => $teile[2],
             "SSD" => $teile[3],
         ];
     }
-    return $Server;
+    return $server;
 }
+
 $kosten = ladeKosten();
-$Server = ladeServer();
+$server = ladeServer();
 
-echo $kosten[1]["menge1"];   // 5
-echo $kosten[2]["menge3"];   // 40
-echo $kosten[3]["menge5"];   // 320
+echo $kosten[1]["menge1"] . "<br>";   // 5
+echo $kosten[2]["menge3"] . "<br>";   // 40
+echo $kosten[3]["menge5"] . "<br>";   // 320
 
-echo $Server[1]["CPU"];     
-echo $Server[1]["RAM"];
->
+echo $server[1]["CPU"] . "<br>";
+echo $server[1]["RAM"] . "<br>";
