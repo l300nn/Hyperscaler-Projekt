@@ -1,17 +1,36 @@
 <?php
-$zeilen = file("txt/Kosten.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-$kosten = [];
-foreach ($zeilen as $zeile) {
-    $teile = explode("|", $zeile);
-    $nr = (int) array_shift($teile);   // erste Zahl = Nummer, aus dem Array entfernt
-    $kosten[$nr] = array_map('intval', $teile);  // der Rest = Kosten
+function ladeKosten(): array {
+    $kosten = [];
+    foreach (ladeZeilen("txt/Kosten.txt") as $teile) {
+        $kosten[(int) $teile[0]] = [
+            "menge1" => (int) $teile[1],
+            "menge2" => (int) $teile[2],
+            "menge3" => (int) $teile[3],
+            "menge4" => (int) $teile[4],
+            "menge5" => (int) $teile[5],
+        ];
+    }
+    return $kosten;
 }
 
-echo $kosten[1][0];  // 5   (Nr. 1, erste Stufe)
-echo $kosten[1][2];  // 18  (Nr. 1, dritte Stufe)
-echo $kosten[2][4];  // 160 (Nr. 2, fünfte Stufe)
-echo $kosten[3][0];  // 20  (Nr. 3, erste Stufe)
+function ladeServer(): array {
+    $Server = [];
+    foreach (ladeZeilen("txt/Server.txt") as $teile) {
+        $Server[(int) $teile[0]] = [
+            "CPU"  => $teile[1],
+            "RAM"   => $teile[2],
+            "SSD" => $teile[3],
+        ];
+    }
+    return $Server;
+}
+$kosten = ladeKosten();
+$Server = ladeServer();
 
+echo $kosten[1]["menge1"];   // 5
+echo $kosten[2]["menge3"];   // 40
+echo $kosten[3]["menge5"];   // 320
 
+echo $Server[1]["CPU"];     
+echo $Server[1]["RAM"];
 >
