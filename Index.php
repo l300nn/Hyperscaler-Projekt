@@ -1,0 +1,147 @@
+<?php
+require_once __DIR__ . "/PHP/Kunden.php";
+
+$kosten = ladeKosten();
+$server = ladeServer();
+?>
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <title>UltraCloud</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" type="text/css" href="/CSS/style.css">
+</head>
+
+<body>
+  <header>
+    <div id="logo">
+      <h1>UltraCloud</h1>
+    </div>
+  </header>
+  <main>
+    <div id="server">
+
+    </div>
+    <div id="neuerkunde">
+
+    </div>
+    <div id="umsatz">
+
+    </div>
+    <div id="kundeerstellen">
+
+      <h3>Prozessoren (CPU) [Anzahl Cores]</h3>
+
+      <form id="kundenform" method="POST" action="/PHP/kunden.php">
+
+        <div id="cpuauswahl" class="auswahl">
+
+          <input type="radio" id="cpu1" name="cpu" value="1">
+          <label for="cpu1">1 (
+            <?php echo $kosten[1]["menge1"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" id="cpu2" name="cpu" value="2">
+          <label for="cpu2">2 (
+            <?php echo $kosten[1]["menge2"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" id="cpu4" name="cpu" value="4">
+          <label for="cpu4">4 (
+            <?php echo $kosten[1]["menge3"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" id="cpu8" name="cpu" value="8">
+          <label for="cpu8">8 (
+            <?php echo $kosten[1]["menge4"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" id="cpu16" name="cpu" value="16">
+          <label for="cpu16">16 (
+            <?php echo $kosten[1]["menge5"]; ?> CHF)
+          </label>
+        </div>
+
+        <h3>Arbeitsspeicher (RAM) [GB]</h3>
+
+        <div id="ramauswahl" class="auswahl">
+          <input type="radio" , id="ram8" , name="ram" , value="8">
+          <label for="ram8">8 (
+            <?php echo $kosten[2]["menge1"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" , id="ram16" , name="ram" , value="16">
+          <label for="ram16">16 (
+            <?php echo $kosten[2]["menge2"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" , id="ram32" , name="ram" , value="32">
+          <label for="ram32">32 (
+            <?php echo $kosten[2]["menge3"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" , id="ram64" , name="ram" , value="64">
+          <label for="ram64">64 (
+            <?php echo $kosten[2]["menge4"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" , id="ram128" , name="ram" , value="128">
+          <label for="ram128">16 (
+            <?php echo $kosten[2]["menge5"]; ?> CHF)
+          </label>
+        </div>
+
+        <h3>Speicherplatz (SSD) [TB]</h3>
+
+        <div id="speicherauswahl" class="auswahl">
+
+          <input type="radio" , id="speicher2" , name="speicher" , value="2">
+          <label for="speicher2">2 (
+            <?php echo $kosten[3]["menge1"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" , id="speicher4" , name="speicher" , value="4">
+          <label for="speicher4">4 (
+            <?php echo $kosten[3]["menge2"]; ?> CHF)
+          </label>
+          <br>
+
+          <input type="radio" , id="speicher8" , name="speicher" , value="8">
+          <label for="speicher8">8 (
+            <?php echo $kosten[3]["menge3"]; ?> CHF)
+          </label>
+          <br>
+          
+          <input type="radio" , id="speicher16" , name="speicher" , value="16">
+          <label for="speicher16">16 (
+            <?php echo $kosten[3]["menge4"]; ?> CHF)
+          </label>
+          <br>
+          
+          <input type="radio" , id="speicher32" , name="speicher" , value="32">
+          <label for="speicher32">32 (
+            <?php echo $kosten[3]["menge5"]; ?> CHF)
+          </label>
+        </div>
+
+
+      </form>
+    </div>
+    <div id="kundenloeschen">
+
+    </div>
+  </main>
+</body>
+
+</html>
