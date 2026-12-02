@@ -21,9 +21,25 @@ $server = ladeServer();
     </div>
   </header>
   <main>
-    <div id="server">
 
+    <div id="server">
+      <?php foreach ($server as $id => $daten) { ?>
+
+        <a>Server <?php echo $id; ?></a>
+        <br>
+
+        <a>CPU <?php echo $daten["CPU"]; ?></a>
+        <br>
+
+        <a>RAM <?php echo $daten["RAM"]; ?></a>
+        <br>
+
+        <a>SSD <?php echo $daten["SSD"]; ?></a>
+        <br><br>
+
+      <?php } ?>
     </div>
+
     <div id="neuerkunde">
 
     </div>
@@ -38,31 +54,31 @@ $server = ladeServer();
 
         <div id="cpuauswahl" class="auswahl">
 
-          <input type="radio" id="cpu1" name="cpu" value="1">
+          <input type="radio" id="cpu1" name="cpu" value="1" required>
           <label for="cpu1">1 (
             <?php echo $kosten[1]["menge1"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" id="cpu2" name="cpu" value="2">
+          <input type="radio" id="cpu2" name="cpu" value="2" required>
           <label for="cpu2">2 (
             <?php echo $kosten[1]["menge2"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" id="cpu4" name="cpu" value="4">
+          <input type="radio" id="cpu4" name="cpu" value="4" required>
           <label for="cpu4">4 (
             <?php echo $kosten[1]["menge3"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" id="cpu8" name="cpu" value="8">
+          <input type="radio" id="cpu8" name="cpu" value="8" required>
           <label for="cpu8">8 (
             <?php echo $kosten[1]["menge4"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" id="cpu16" name="cpu" value="16">
+          <input type="radio" id="cpu16" name="cpu" value="16" required>
           <label for="cpu16">16 (
             <?php echo $kosten[1]["menge5"]; ?> CHF)
           </label>
@@ -71,32 +87,32 @@ $server = ladeServer();
         <h3>Arbeitsspeicher (RAM) [GB]</h3>
 
         <div id="ramauswahl" class="auswahl">
-          <input type="radio" , id="ram8" , name="ram" , value="8">
+          <input type="radio" id="ram8" name="ram" value="8" required>
           <label for="ram8">8 (
             <?php echo $kosten[2]["menge1"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" , id="ram16" , name="ram" , value="16">
+          <input type="radio" id="ram16" name="ram" value="16" required>
           <label for="ram16">16 (
             <?php echo $kosten[2]["menge2"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" , id="ram32" , name="ram" , value="32">
+          <input type="radio" id="ram32" name="ram" value="32" required>
           <label for="ram32">32 (
             <?php echo $kosten[2]["menge3"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" , id="ram64" , name="ram" , value="64">
+          <input type="radio" id="ram64" name="ram" value="64" required>
           <label for="ram64">64 (
             <?php echo $kosten[2]["menge4"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" , id="ram128" , name="ram" , value="128">
-          <label for="ram128">16 (
+          <input type="radio" id="ram128" name="ram" value="128" required>
+          <label for="ram128">128 (
             <?php echo $kosten[2]["menge5"]; ?> CHF)
           </label>
         </div>
@@ -105,36 +121,35 @@ $server = ladeServer();
 
         <div id="speicherauswahl" class="auswahl">
 
-          <input type="radio" , id="speicher2" , name="speicher" , value="2">
+          <input type="radio" id="speicher2" name="speicher" value="2" required>
           <label for="speicher2">2 (
             <?php echo $kosten[3]["menge1"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" , id="speicher4" , name="speicher" , value="4">
+          <input type="radio" id="speicher4" name="speicher" value="4" required>
           <label for="speicher4">4 (
             <?php echo $kosten[3]["menge2"]; ?> CHF)
           </label>
           <br>
 
-          <input type="radio" , id="speicher8" , name="speicher" , value="8">
+          <input type="radio" id="speicher8" name="speicher" value="8" required>
           <label for="speicher8">8 (
             <?php echo $kosten[3]["menge3"]; ?> CHF)
           </label>
           <br>
-          
-          <input type="radio" , id="speicher16" , name="speicher" , value="16">
+
+          <input type="radio" id="speicher16" name="speicher" value="16" required>
           <label for="speicher16">16 (
             <?php echo $kosten[3]["menge4"]; ?> CHF)
           </label>
           <br>
-          
-          <input type="radio" , id="speicher32" , name="speicher" , value="32">
+
+          <input type="radio" id="speicher32" name="speicher" value="32" required>
           <label for="speicher32">32 (
             <?php echo $kosten[3]["menge5"]; ?> CHF)
           </label>
         </div>
-
 
       </form>
     </div>
