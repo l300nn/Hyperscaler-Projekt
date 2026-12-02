@@ -36,13 +36,3 @@ function ladeServer(): array
     }
     return $server;
 }
-
-$kosten = ladeKosten();
-$server = ladeServer();
-
-echo $kosten[1]["menge1"];   // 5
-echo $kosten[2]["menge3"];   // 40
-echo $kosten[3]["menge5"];   // 320
-
-echo $server[1]["CPU"];
-echo $server[1]["RAM"];
