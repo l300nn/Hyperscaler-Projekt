@@ -48,10 +48,6 @@ $server = ladeServer();
       <?php } ?>
     </div>
 
-    <div id="neuerkunde">
-
-    </div>
-    
     <div id="umsatz">
       <h3>Umsatz</h3>
       <table>
