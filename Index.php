@@ -51,7 +51,31 @@ $server = ladeServer();
     <div id="neuerkunde">
 
     </div>
+    
     <div id="umsatz">
+      <h3>Umsatz</h3>
+      <table>
+        <tbody>
+          <tr>
+            <th>Nr.</th>
+            <th>Kunde</th>
+            <th>Server</th>
+            <th>CPU</th>
+            <th>RAM[GB]</th>
+            <th>SSD[TB]</th>
+            <th>Umsatz / Monat</th>
+          </tr>
+          <tr>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>3</td>
+          </tr>
+        </tbody>
+      </table>
 
     </div>
     <div id="kundeerstellen">
