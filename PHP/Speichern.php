@@ -5,8 +5,23 @@ const GROESSEN = [
     "Big"    => ["CPU" => 128, "RAM" => 1024, "SSD" => 256],
 ];
 
-// Sucht den kleinsten Server mit genug Platz und rechnet die Bestellung dazu.
-// Gibt den Servernamen zurück oder null, wenn nirgends Platz ist.
+function speichereName(string $name): bool
+{
+    $pfad = __DIR__ . "/txt/Firmen.txt";
+
+    // Leerzeichen entfernen und Zeilenumbrüche sowie | verhindern
+    $name = trim($name);
+    $name = str_replace(["\r", "\n", "|"], " ", $name);
+
+    if ($name === "" || mb_strlen($name) > 100) {
+        return false;
+    }
+
+    $ok = file_put_contents($pfad, $name . PHP_EOL, FILE_APPEND | LOCK_EX);
+
+    return $ok !== false;
+}
+
 function speichereServer(int $cpu, int $ram, int $ssd): ?string
 {
     $pfad = __DIR__ . "/txt/Server.txt";
@@ -45,9 +60,14 @@ function speichereServer(int $cpu, int $ram, int $ssd): ?string
 
 // Nur ausführen, wenn das Formular diese Datei direkt aufruft
 if (basename($_SERVER["SCRIPT_FILENAME"]) === "Speichern.php" && $_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = $_POST["Kundenname"] ?? "";
     $cpu = (int) ($_POST["cpu"] ?? 0);
     $ram = (int) ($_POST["ram"] ?? 0);
     $ssd = (int) ($_POST["speicher"] ?? 0);
+
+    if (trim($name) === "" || mb_strlen(trim($name)) > 100) {
+        die("Bitte einen gültigen Namen eingeben.");
+    }
 
     if (
         !in_array($cpu, [1, 2, 4, 8, 16], true) ||
@@ -59,6 +79,11 @@ if (basename($_SERVER["SCRIPT_FILENAME"]) === "Speichern.php" && $_SERVER["REQUE
 
     if (speichereServer($cpu, $ram, $ssd) === null) {
         die("Kein passender Server frei.");
+    }
+
+    // Name erst speichern, wenn die Bestellung erfolgreich war
+    if (!speichereName($name)) {
+        die("Name konnte nicht gespeichert werden.");
     }
 
     header("Location: ../index.php");
