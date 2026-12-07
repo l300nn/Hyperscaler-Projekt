@@ -3,11 +3,6 @@ require_once __DIR__ . "/PHP/Lesen.php";
 require_once __DIR__ . "/PHP/Speichern.php";
 
 $kosten = ladeKosten();
-
-echo "<pre>";
-var_dump($kosten);
-echo "</pre>";
-
 $server = ladeServer();
 ?>
 
@@ -27,6 +22,13 @@ $server = ladeServer();
     </div>
   </header>
   <main>
+
+    <div id="neuerkunde">
+      <h3>Neuer Kunde</h3>
+      <h3>Kundennamen..</h3>
+      <h1>Server: (BIG)</h1>
+      <h1>CHF .... / Monat</h1>
+    </div>
 
     <div id="server">
       <?php foreach ($server as $id => $daten) { ?>
