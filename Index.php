@@ -78,7 +78,7 @@ $server = ladeServer();
 
       <h3>Prozessoren (CPU) [Anzahl Cores]</h3>
 
-      <form id="kundenform" method="POST" action="/PHP/Lesen.php">
+      <form id="kundenform" method="POST" action="PHP/Speichern.php">
 
         <div id="NeuerKunde">
           <input type="text" name="Kundenname" placeholder="Kundename" required="">
