@@ -1,7 +1,13 @@
 <?php
-require_once __DIR__ . "/PHP/Kunden.php";
+require_once __DIR__ . "/PHP/Lesen.php";
+require_once __DIR__ . "/PHP/Speichern.php";
 
 $kosten = ladeKosten();
+
+echo "<pre>";
+var_dump($kosten);
+echo "</pre>";
+
 $server = ladeServer();
 ?>
 
@@ -50,7 +56,11 @@ $server = ladeServer();
 
       <h3>Prozessoren (CPU) [Anzahl Cores]</h3>
 
-      <form id="kundenform" method="POST" action="/PHP/kunden.php">
+      <form id="kundenform" method="POST" action="/PHP/Lesen.php">
+
+        <div id="NeuerKunde">
+          <input type="text" name="Kundenname" placeholder="Kundename" required="">
+        </div>
 
         <div id="cpuauswahl" class="auswahl">
 
@@ -150,6 +160,8 @@ $server = ladeServer();
             <?php echo $kosten[3]["menge5"]; ?> CHF)
           </label>
         </div>
+
+        <input type="submit" value="Provisionieren" placeholder="Provisionieren">
 
       </form>
     </div>
