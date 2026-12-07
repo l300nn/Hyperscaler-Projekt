@@ -28,7 +28,7 @@ function ladeServer(): array
 {
     $server = [];
     foreach (ladeZeilen("Server.txt") as $teile) {
-        $server[(int) $teile[0]] = [
+        $server[$teile[0]] = [
             "CPU" => $teile[1],
             "RAM" => $teile[2],
             "SSD" => $teile[3],
