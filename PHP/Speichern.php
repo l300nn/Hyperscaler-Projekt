@@ -9,7 +9,6 @@ function speichereName(string $name): bool
 {
     $pfad = __DIR__ . "/txt/Firmen.txt";
 
-    // Leerzeichen entfernen und Zeilenumbrüche sowie | verhindern
     $name = trim($name);
     $name = str_replace(["\r", "\n", "|"], " ", $name);
 
@@ -43,7 +42,6 @@ function speichereServer(int $cpu, int $ram, int $ssd): ?string
             $neuRam = (int) $teile[2] + $ram;
             $neuSsd = (int) $teile[3] + $ssd;
 
-            // Passt nicht mehr? Dann nächste Server-Grösse probieren.
             if ($neuCpu > $max["CPU"] || $neuRam > $max["RAM"] || $neuSsd > $max["SSD"]) {
                 break;
             }
@@ -58,7 +56,6 @@ function speichereServer(int $cpu, int $ram, int $ssd): ?string
     return null;
 }
 
-// Nur ausführen, wenn das Formular diese Datei direkt aufruft
 if (basename($_SERVER["SCRIPT_FILENAME"]) === "Speichern.php" && $_SERVER["REQUEST_METHOD"] === "POST") {
     $name = $_POST["Kundenname"] ?? "";
     $cpu = (int) ($_POST["cpu"] ?? 0);
@@ -81,7 +78,6 @@ if (basename($_SERVER["SCRIPT_FILENAME"]) === "Speichern.php" && $_SERVER["REQUE
         die("Kein passender Server frei.");
     }
 
-    // Name erst speichern, wenn die Bestellung erfolgreich war
     if (!speichereName($name)) {
         die("Name konnte nicht gespeichert werden.");
     }
