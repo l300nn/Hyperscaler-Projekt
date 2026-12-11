@@ -58,7 +58,6 @@ function loescheKunde(int $id): bool
     return true;
 }
 
-// Nur ausführen, wenn das Löschformular abgeschickt wurde
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id = (int) ($_POST["id"] ?? 0);
 
