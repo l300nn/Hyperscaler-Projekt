@@ -1,67 +1,104 @@
 <?php
-function ladeZeilen(string $name): array
+const GROESSEN = [
+    "Small"  => ["CPU" => 32,  "RAM" => 256,  "SSD" => 64],
+    "Middle" => ["CPU" => 64,  "RAM" => 512,  "SSD" => 128],
+    "Big"    => ["CPU" => 128, "RAM" => 1024, "SSD" => 256],
+];
+
+function speichereName(string $name, int $cpu, int $ram, int $ssd, string $server): bool
 {
-    $pfad = __DIR__ . "/txt/" . $name;
-    if (!file_exists($pfad)) {
-        return [];
+    $pfad = __DIR__ . "/txt/Firmen.txt";
+
+    $name = trim($name);
+    $name = str_replace(["\r", "\n", "|"], " ", $name);
+
+    if ($name === "" || mb_strlen($name) > 100) {
+        return false;
     }
-    $zeilen = file($pfad, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    return array_map(fn($z) => explode("|", $z), $zeilen);
+
+    $anfang = "";
+    if (is_file($pfad) && filesize($pfad) > 0) {
+        $fp = fopen($pfad, "rb");
+        fseek($fp, -1, SEEK_END);
+        $letztes = fgetc($fp);
+        fclose($fp);
+        if ($letztes !== "\n") {
+            $anfang = PHP_EOL;
+        }
+    }
+
+    $zeile = "$name|$cpu|$ram|$ssd|$server";
+    $ok = file_put_contents($pfad, $anfang . $zeile . PHP_EOL, FILE_APPEND | LOCK_EX);
+
+    return $ok !== false;
 }
 
-function ladeKosten(): array
+
+function speichereServer(int $cpu, int $ram, int $ssd): ?string
 {
-    $kosten = [];
-    foreach (ladeZeilen("Kosten.txt") as $teile) {
-        $kosten[(int) $teile[0]] = [
-            "menge1" => (int) $teile[1],
-            "menge2" => (int) $teile[2],
-            "menge3" => (int) $teile[3],
-            "menge4" => (int) $teile[4],
-            "menge5" => (int) $teile[5],
-        ];
+    $pfad = __DIR__ . "/txt/Server.txt";
+    $zeilen = @file($pfad, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+
+    if (!$zeilen) {
+        return null;
     }
-    return $kosten;
+
+    foreach (GROESSEN as $name => $max) {
+        foreach ($zeilen as $i => $zeile) {
+            $teile = explode("|", $zeile);
+
+            if (count($teile) != 4 || $teile[0] !== $name) {
+                continue;
+            }
+
+            $neuCpu = (int) $teile[1] + $cpu;
+            $neuRam = (int) $teile[2] + $ram;
+            $neuSsd = (int) $teile[3] + $ssd;
+
+            // Passt nicht mehr? Dann nächste Server-Grösse probieren.
+            if ($neuCpu > $max["CPU"] || $neuRam > $max["RAM"] || $neuSsd > $max["SSD"]) {
+                break;
+            }
+
+            $zeilen[$i] = "$name|$neuCpu|$neuRam|$neuSsd";
+            $ok = file_put_contents($pfad, implode("\n", $zeilen) . "\n", LOCK_EX);
+
+            return $ok === false ? null : $name;
+        }
+    }
+
+    return null;
 }
 
-function ladeServer(): array
-{
-    $server = [];
-    foreach (ladeZeilen("Server.txt") as $teile) {
-        $server[$teile[0]] = [
-            "CPU" => $teile[1],
-            "RAM" => $teile[2],
-            "SSD" => $teile[3],
-        ];
+// Nur ausführen, wenn das Formular diese Datei direkt aufruft
+if (basename($_SERVER["SCRIPT_FILENAME"]) === "Speichern.php" && $_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = $_POST["Kundenname"] ?? "";
+    $cpu = (int) ($_POST["cpu"] ?? 0);
+    $ram = (int) ($_POST["ram"] ?? 0);
+    $ssd = (int) ($_POST["speicher"] ?? 0);
+
+    if (trim($name) === "" || mb_strlen(trim($name)) > 100) {
+        die("Bitte einen gültigen Namen eingeben.");
     }
-    return $server;
-}
 
-function ladeKunden(): array
-{
-    $kunden = [];
-    $id = 1;
-    foreach (ladeZeilen("Firmen.txt") as $teile) {
-        $kunden[$id++] = [
-            "name"   => $teile[0],
-            "cpu"    => (int) ($teile[1] ?? 0),
-            "ram"    => (int) ($teile[2] ?? 0),
-            "ssd"    => (int) ($teile[3] ?? 0),
-            "server" => $teile[4] ?? "",
-        ];
+    if (
+        !in_array($cpu, [1, 2, 4, 8, 16], true) ||
+        !in_array($ram, [8, 16, 32, 64, 128], true) ||
+        !in_array($ssd, [2, 4, 8, 16, 32], true)
+    ) {
+        die("Ungültige Eingabe.");
     }
-    return $kunden;
-}
 
-const CPU_STUFEN = [1 => "menge1", 2 => "menge2", 4 => "menge3", 8 => "menge4", 16 => "menge5"];
-const RAM_STUFEN = [8 => "menge1", 16 => "menge2", 32 => "menge3", 64 => "menge4", 128 => "menge5"];
-const SSD_STUFEN = [2 => "menge1", 4 => "menge2", 8 => "menge3", 16 => "menge4", 32 => "menge5"];
+    $server = speichereServer($cpu, $ram, $ssd);
+    if ($server === null) {
+        die("Kein passender Server frei.");
+    }
 
-function berechneKosten(array $kosten, int $cpu, int $ram, int $ssd): float
-{
-    $summe = 0.0;
-    $summe += (float) ($kosten[1][CPU_STUFEN[$cpu] ?? ""] ?? 0);
-    $summe += (float) ($kosten[2][RAM_STUFEN[$ram] ?? ""] ?? 0);
-    $summe += (float) ($kosten[3][SSD_STUFEN[$ssd] ?? ""] ?? 0);
-    return $summe;
+    // Name erst speichern, wenn die Bestellung erfolgreich war
+    if (!speichereName($name, $cpu, $ram, $ssd, $server)) {
+        die("Name konnte nicht gespeichert werden.");
+    }
+
+    header("Location: ../index.php");
+    exit;
 }
