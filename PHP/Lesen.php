@@ -55,7 +55,6 @@ function speichereServer(int $cpu, int $ram, int $ssd): ?string
             $neuRam = (int) $teile[2] + $ram;
             $neuSsd = (int) $teile[3] + $ssd;
 
-            // Passt nicht mehr? Dann nächste Server-Grösse probieren.
             if ($neuCpu > $max["CPU"] || $neuRam > $max["RAM"] || $neuSsd > $max["SSD"]) {
                 break;
             }
