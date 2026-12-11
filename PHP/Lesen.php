@@ -36,3 +36,32 @@ function ladeServer(): array
     }
     return $server;
 }
+
+function ladeKunden(): array
+{
+    $kunden = [];
+    $id = 1;
+    foreach (ladeZeilen("Firmen.txt") as $teile) {
+        $kunden[$id++] = [
+            "name"   => $teile[0],
+            "cpu"    => (int) ($teile[1] ?? 0),
+            "ram"    => (int) ($teile[2] ?? 0),
+            "ssd"    => (int) ($teile[3] ?? 0),
+            "server" => $teile[4] ?? "",
+        ];
+    }
+    return $kunden;
+}
+
+const CPU_STUFEN = [1 => "menge1", 2 => "menge2", 4 => "menge3", 8 => "menge4", 16 => "menge5"];
+const RAM_STUFEN = [8 => "menge1", 16 => "menge2", 32 => "menge3", 64 => "menge4", 128 => "menge5"];
+const SSD_STUFEN = [2 => "menge1", 4 => "menge2", 8 => "menge3", 16 => "menge4", 32 => "menge5"];
+
+function berechneKosten(array $kosten, int $cpu, int $ram, int $ssd): float
+{
+    $summe = 0.0;
+    $summe += (float) ($kosten[1][CPU_STUFEN[$cpu] ?? ""] ?? 0);
+    $summe += (float) ($kosten[2][RAM_STUFEN[$ram] ?? ""] ?? 0);
+    $summe += (float) ($kosten[3][SSD_STUFEN[$ssd] ?? ""] ?? 0);
+    return $summe;
+}
