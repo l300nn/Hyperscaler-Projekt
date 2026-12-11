@@ -4,6 +4,19 @@ require_once __DIR__ . "/PHP/Speichern.php";
 
 $kosten = ladeKosten();
 $server = ladeServer();
+$kunden = ladeKunden();
+
+$total = 0.0;
+foreach ($kunden as $daten) {
+  $total += berechneKosten($kosten, $daten["cpu"], $daten["ram"], $daten["ssd"]);
+}
+
+// Neusten Kunden holen
+$neuster = $kunden ? end($kunden) : null;
+$neusterId = $kunden ? array_key_last($kunden) : null;
+$neusterKosten = $neuster
+  ? berechneKosten($kosten, $neuster["cpu"], $neuster["ram"], $neuster["ssd"])
+  : 0.0;
 ?>
 
 <!DOCTYPE html>
@@ -23,11 +36,18 @@ $server = ladeServer();
   </header>
   <main>
 
-    <div id="neuerkunde">
-      <h3>Neuer Kunde</h3>
-      <h3>Kundennamen..</h3>
-      <h1>Server: (BIG)</h1>
-      <h1>CHF .... / Monat</h1>
+    <div>
+      <h1>
+        Server: <?php echo $neuster ? htmlspecialchars($neuster["server"]) : "-"; ?>
+        | CHF <?php echo number_format($neusterKosten, 2, ".", "'"); ?> / Monat
+      </h1>
+
+      <?php if ($neuster) { ?>
+        <h2>
+          Neuster Kunde: <?php echo htmlspecialchars($neuster["name"]); ?>
+          (ID <?php echo $neusterId; ?>)
+        </h2>
+      <?php } ?>
     </div>
 
     <div id="server">
@@ -48,41 +68,61 @@ $server = ladeServer();
       <?php } ?>
     </div>
 
-    <div id="umsatz">
-      <h3>Umsatz</h3>
+    <div id="uebersicht">
+      <h3>Übersicht</h3>
       <table>
-        <tbody>
+        <thead>
           <tr>
-            <th>Nr.</th>
-            <th>Kunde</th>
-            <th>Server</th>
+            <th>ID</th>
+            <th>Name</th>
             <th>CPU</th>
-            <th>RAM[GB]</th>
-            <th>SSD[TB]</th>
-            <th>Umsatz / Monat</th>
+            <th>RAM</th>
+            <th>SSD</th>
+            <th>Server</th>
+            <th>Kosten</th>
+            <th>Löschen</th>
           </tr>
-          <tr>
-            <td>1</td>
-          </tr>
-          <tr>
-            <td>2</td>
-          </tr>
-          <tr>
-            <td>3</td>
-          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($kunden as $id => $daten) { ?>
+            <tr>
+              <td><?php echo $id; ?></td>
+              <td><?php echo htmlspecialchars($daten["name"]); ?></td>
+              <td><?php echo $daten["cpu"]; ?></td>
+              <td><?php echo $daten["ram"]; ?></td>
+              <td><?php echo $daten["ssd"]; ?></td>
+              <td><?php echo htmlspecialchars($daten["server"]); ?></td>
+              <td>
+                <?php echo number_format(
+                  berechneKosten($kosten, $daten["cpu"], $daten["ram"], $daten["ssd"]),
+                  2,
+                  ".",
+                  "'"
+                ); ?> CHF
+              </td>
+            </tr>
+          <?php } ?>
         </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="6">Total</th>
+            <th><?php echo number_format($total, 2, ".", "'"); ?> CHF</th>
+          </tr>
+        </tfoot>
       </table>
-
     </div>
-    <div id="kundeerstellen">
 
-      <h3>Prozessoren (CPU) [Anzahl Cores]</h3>
+    <br>
+
+    <div id="kundeerstellen">
 
       <form id="kundenform" method="POST" action="PHP/Speichern.php">
 
         <div id="NeuerKunde">
           <input type="text" name="Kundenname" placeholder="Kundename" required="">
         </div>
+
+        <h3>Prozessoren (CPU) [Anzahl Cores]</h3>
 
         <div id="cpuauswahl" class="auswahl">
 
@@ -188,7 +228,19 @@ $server = ladeServer();
       </form>
     </div>
     <div id="kundenloeschen">
-
+      <h3>Kunde löschen</h3>
+      <form method="POST" action="PHP/Loeschen.php"
+        onsubmit="return confirm('Kunde wirklich löschen?');">
+        <select name="id" required>
+          <option value="">Kunde wählen</option>
+          <?php foreach ($kunden as $kid => $kdaten) { ?>
+            <option value="<?php echo $kid; ?>">
+              <?php echo $kid . " – " . htmlspecialchars($kdaten["name"]); ?>
+            </option>
+          <?php } ?>
+        </select>
+        <input type="submit" value="Löschen">
+      </form>
     </div>
   </main>
 </body>
